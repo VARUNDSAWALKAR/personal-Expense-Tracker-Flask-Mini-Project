@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Expense Recorded | Personal Expense Tracker{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="alert alert-success">
+    <strong>Expense recorded successfully!</strong> Your updated spending summary is shown below.
+  </div>
+
+  <h1>Submission Summary</h1>
+
+  <div class="detail-grid">
+    <div class="detail-item">
+      <span class="detail-label">Title</span>
+      <strong>{{ expense.title }}</strong>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Category</span>
+      <strong><span class="badge">{{ expense.category }}</span></strong>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Amount Added</span>
+      <strong>₹{{ "%.2f"|format(expense.amount) }}</strong>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Date</span>
+      <strong>{{ expense.date }}</strong>
+    </div>
+    <div class="detail-item full-width">
+      <span class="detail-label">Notes</span>
+      <span>{{ expense.notes }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Updated Budget Impact</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">New Total Spent</span>
+      <strong class="kpi-value">₹{{ "%.2f"|format(summary.total_spent) }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">{{ expense.category }} Total</span>
+      <strong class="kpi-value">₹{{ "%.2f"|format(category_total) }} ({{ category_pct }}%)</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Remaining Budget</span>
+      <strong class="kpi-value">₹{{ "%.2f"|format(summary.remaining_budget) }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Budget Used</span>
+      <strong class="kpi-value">{{ summary.budget_used_pct }}% ({{ summary.budget_status }})</strong>
+    </div>
+  </div>
+
+  <div class="action-row">
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Add Another Expense</a>
+    <a href="{{ url_for('view_expenses') }}" class="btn btn-secondary">View All Expenses</a>
+  </div>
+</section>
+{% endblock %}

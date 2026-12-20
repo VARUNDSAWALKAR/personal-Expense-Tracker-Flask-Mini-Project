@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}About | Personal Expense Tracker{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h1>About This Application</h1>
+  <p>
+    <strong>Personal Expense Tracker</strong> is a lightweight Python Flask web application created for the
+    Unlox Minor Project. It helps students log daily expenses, validate form entries, and automatically calculate
+    category shares and monthly budget status against a ₹{{ "%.2f"|format(monthly_budget) }} target.
+  </p>
+
+  <h2>Application Routes</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Method</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/</code></td>
+          <td>GET</td>
+          <td>Displays the expense entry form, live KPI cards, and recent expenses.</td>
+        </tr>
+        <tr>
+          <td><code>/add</code></td>
+          <td>POST</td>
+          <td>Validates submitted form input, stores the expense, and renders the calculated impact.</td>
+        </tr>
+        <tr>
+          <td><code>/expenses</code></td>
+          <td>GET</td>
+          <td>Lists all recorded expenses with optional category query filtering and category percentages.</td>
+        </tr>
+        <tr>
+          <td><code>/about</code></td>
+          <td>GET</td>
+          <td>Documents the project objective, architecture, routes, and validation rules.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Input Validation Rules</h2>
+  <ul class="clean-list">
+    <li><strong>Title:</strong> Required, non-empty string up to 80 characters.</li>
+    <li><strong>Category:</strong> Must match one of the predefined spending categories.</li>
+    <li><strong>Amount:</strong> Required numeric value strictly greater than 0 and up to ₹10,00,000.</li>
+    <li><strong>Date:</strong> Required valid calendar date in <code>YYYY-MM-DD</code> format.</li>
+  </ul>
+</section>
+{% endblock %}

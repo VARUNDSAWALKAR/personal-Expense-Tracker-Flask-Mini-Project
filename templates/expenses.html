@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}All Expenses | Personal Expense Tracker{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>All Recorded Expenses</h1>
+  <p class="subtitle">Filter entries by category and review your spending breakdown.</p>
+</section>
+
+<section class="card">
+  <div class="filter-bar">
+    <span class="filter-label">Filter by Category:</span>
+    <a href="{{ url_for('view_expenses') }}" class="filter-chip {% if selected_category == 'All' %}active{% endif %}">All</a>
+    {% for cat in categories %}
+    <a href="{{ url_for('view_expenses', category=cat) }}" class="filter-chip {% if selected_category == cat %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+  </div>
+
+  <p class="summary-line">
+    Showing <strong>{{ expenses|length }}</strong> expense(s) for <strong>{{ selected_category }}</strong> &middot;
+    Subtotal: <strong>₹{{ "%.2f"|format(filtered_total) }}</strong>
+  </p>
+
+  {% if expenses %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Notes</th>
+          <th class="num">Amount (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in expenses %}
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>{{ item.date }}</td>
+          <td>{{ item.title }}</td>
+          <td><span class="badge">{{ item.category }}</span></td>
+          <td>{{ item.notes }}</td>
+          <td class="num">₹{{ "%.2f"|format(item.amount) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No expenses found for the selected category.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Category Breakdown (All Entries)</h2>
+  {% if summary.category_breakdown %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th class="num">Total Spent (₹)</th>
+          <th class="num">Share of Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in summary.category_breakdown %}
+        <tr>
+          <td>{{ row.category }}</td>
+          <td class="num">₹{{ "%.2f"|format(row.amount) }}</td>
+          <td class="num">{{ row.percentage }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">Add an expense to see category statistics.</p>
+  {% endif %}
+</section>
+{% endblock %}
